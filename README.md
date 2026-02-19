@@ -9,6 +9,7 @@ A Python package providing unified interfaces to various text-to-speech services
 - **ElevenLabs**: AI voice generation with high emotion control and voice cloning capabilities
 - **Listnr**: Text-to-speech service with natural-sounding voices
 - **Murf**: AI voice generator with support for multiple languages and styles
+- **ModelsLab**: Cost-effective TTS with multiple voice options and language support
 
 ## Installation
 
@@ -74,6 +75,19 @@ synthesizer = ElevenlabsSynthesizer(
 audio = await synthesizer.synthesize_text("Hello!")
 ```
 
+#### ModelsLab
+```python
+from tts_wrappers import ModelsLabSynthesizer
+
+synthesizer = ModelsLabSynthesizer(
+    api_key="your-modelslab-api-key",
+    voice_id="male1",  # Options: male1, male2, female1, female2
+    language_code="en-us",
+    speaking_rate=1.0
+)
+audio = await synthesizer.synthesize_text("Hello, world!")
+```
+
 ## Common Interface
 
 All synthesizers implement the following interface:
@@ -110,6 +124,7 @@ Each service requires specific authentication:
 - **ElevenLabs**: Requires API key
 - **Listnr**: Requires API key
 - **Murf**: Requires API key
+- **ModelsLab**: Requires API key (get one at https://modelslab.com)
 
 ## License
 MIT License

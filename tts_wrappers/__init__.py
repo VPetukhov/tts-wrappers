@@ -32,4 +32,6 @@ from .synthesizers import (
     MurfSynthesizer,
 )
 
+from .modelslab_synthesizer import ModelsLabSynthesizer
+
 __version__ = "0.1.0"
